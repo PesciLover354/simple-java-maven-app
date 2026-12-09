@@ -18,7 +18,18 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Docker Login
+    - name: Update Version
+      run: mvn --batch-mode release:update-versions -DdevelopmentVersion=1.0.$GITHUB_RUN_NUMBER-SNAPSHOT
+    
+    - name: Commit version bump and tag
+      run: |
+        git config --local user.email "github-actions[bot]@https://github.com"
+        git config --local user.name "github-actions[bot]"
+        git add pom.xml
+        git commit -m "chore: bump version"
+        git push origin master
+      
+    - name: Docker Login  
       run: docker login -u ${{ secrets.DOCKER_USER }} -p ${{ secrets.DOCKER_KEY }}
   
     - name: Build Docker image
