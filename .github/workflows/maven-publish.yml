@@ -13,15 +13,15 @@ jobs:
     environment: 
       name: docker-image-build
     permissions:
-      contents: read
-  
+      contents: read  
+
     steps:
     - uses: actions/checkout@v4
 
     - name: Update Version
       run: mvn --batch-mode release:update-versions -DdevelopmentVersion=1.0.$GITHUB_RUN_NUMBER-SNAPSHOT
     
-    - name: Commit version bump and tag
+    - name: Commit version bump
       run: |
         git config --local user.email "github-actions[bot]@https://github.com"
         git config --local user.name "github-actions[bot]"
