@@ -27,4 +27,6 @@ jobs:
     - name: Build and Push Docker images  
       uses: docker/build-push-action@v7.4.0
       with: 
+        context: .
         tags: chenjurinsky/maven_app:latest
+        push: true
