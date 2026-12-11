@@ -1,5 +1,5 @@
 # Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+name: Pushes docker image to ECR
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   push_to_ecr:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Authenticate to docker
         run: |
