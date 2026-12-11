@@ -5,6 +5,9 @@ on:
   push:
     branches: ["AWS_Infrastructure"]
 
+permissions:
+  contents: read
+  
 jobs:
   push_to_ecr:
     runs-on: self-hosted
