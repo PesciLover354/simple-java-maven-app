@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'master'
+      - 'AWS_Infrastructure'
 
 permissions:
   contents: read
