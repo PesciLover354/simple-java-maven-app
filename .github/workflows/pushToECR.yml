@@ -1,10 +1,9 @@
-# Simple workflow for deploying static content to GitHub Pages
 name: Pushes docker image to ECR
 
 on:
   push:
     branches:
-      - 'AWS_Infrastructure'
+      - 'main'
 
 permissions:
   contents: read
