@@ -4,7 +4,7 @@ name: Pushes docker image to ECR
 on:
   push:
     branches:
-      - AWS_Infrastructure
+      - 'AWS_Infrastructure'
 
 permissions:
   contents: read
