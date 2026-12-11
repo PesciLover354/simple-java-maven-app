@@ -9,3 +9,4 @@ FROM openjdk:29-ea-slim-trixie
 WORKDIR /tmp
 COPY --from=build /tmp/target/my-app.jar .
 CMD ["java", "-jar", "my-app.jar"]
+
