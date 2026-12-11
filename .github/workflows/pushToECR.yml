@@ -3,7 +3,7 @@ name: Pushes docker image to ECR
 on:
   push:
     branches:
-      - 'main'
+      - 'master'
 
 permissions:
   contents: read
